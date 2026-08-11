@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 10th Test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+.wrap{max-width:850px;margin:auto;padding:18px}.top{background:#4f46e5;color:white;padding:22px;border-radius:18px;margin-bottom:16px}
+h1,h2,h3{margin:0 0 8px}.muted{color:#64748b}.top p{margin:0;opacity:.9}
+.card{background:white;border-radius:18px;padding:20px;box-shadow:0 5px 20px #00000010;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;background:#4f46e5;color:white}.btn:active{transform:scale(.98)}.secondary{background:#e2e8f0;color:#172033}.option{text-align:left;width:100%;margin:8px 0;background:#f8fafc;color:#172033;border:2px solid #e2e8f0}.option.selected{border-color:#4f46e5;background:#eef2ff}.hidden{display:none!important}
+.special{margin-top:20px}.special .btn{width:100%;margin-top:10px}.chapter{background:#f8fafc;color:#172033;border:2px solid #e2e8f0}.chapter:hover{border-color:#818cf8}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.progress{height:9px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin:15px 0}.bar{height:100%;background:#4f46e5;width:0}.nav{display:flex;gap:10px;align-items:center;margin-top:18px}.nav .btn{flex:1}.counter{font-weight:bold;white-space:nowrap}.score{font-size:48px;font-weight:800;text-align:center;color:#4f46e5}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f8fafc;padding:15px;border-radius:12px;text-align:center}.review{margin-top:18px}.review-item{padding:12px;border-top:1px solid #e2e8f0}.good{color:#15803d}.bad{color:#b91c1c}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.nav{flex-wrap:wrap}.counter{width:100%;text-align:center;order:-1}}
+
+.length-note{font-size:13px;opacity:.8;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>📚 Class 10th Test</h1><p>Chapter-wise MCQ practice for Class 10</p></header>
+
+<section id="home" class="card">
+<h2>Choose a Subject</h2><p class="muted">Choose a subject, then choose a chapter.</p>
+<div id="subjects" class="grid"></div>
+<div class="special">
+<button class="btn" id="pyqBtn">📜 Previous Year Questions</button>
+</div>
+</section>
+
+<section id="pyqSubjects" class="card hidden">
+<div class="row"><div><h2>📜 Previous Year Questions</h2><p class="muted">Choose a subject.</p></div><button class="btn secondary" id="pyqSubjectBack">← Back</button></div>
+<div id="pyqSubjectList" class="grid"></div>
+</section>
+
+<section id="pyqChapters" class="card hidden">
+<div class="row"><div><h2 id="pyqChapterHeading">Choose a Chapter</h2><p class="muted">Choose a chapter for 50 MCQs.</p></div><button class="btn secondary" id="pyqChapterBack">← Back</button></div>
+<div id="pyqChapterList" class="grid"></div>
+</section>
+
+<section id="chapters" class="card hidden">
+<div class="row"><div><h2 id="chapterHeading">Choose a Chapter</h2><p class="muted">Choose a chapter for 50 MCQs.</p></div><button class="btn secondary" id="chapterBack">← Back</button></div>
+<div id="chapterList" class="grid"></div>
+</section>
+
+
+<section id="lengthMenu" class="card hidden">
+<div class="row">
+  <div><h2 id="lengthHeading">Choose Test Length</h2><p class="muted">Select how many MCQs you want to attempt.</p></div>
+  <button class="btn secondary" id="lengthBack">← Back</button>
+</div>
+<div id="lengthList" class="grid"></div>
+</section>
+
+<section id="quiz" class="card hidden">
+<div class="row"><h2 id="testTitle">Test</h2><b id="timer">15:00</b></div>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<p id="question"></p><div id="options"></div>
+<div class="nav"><button id="prev" class="btn secondary">← Previous</button><span id="counter" class="counter">1 / 50</span><button id="next" class="btn">Next →</button></div>
+</section>
+
+<section id="result" class="card hidden">
+<h2>🎉 Test Complete!</h2><div id="score" class="score">0/50</div>
+<div class="stats"><div class="stat"><b id="correct">0</b><br>Correct</div><div class="stat"><b id="wrong">0</b><br>Wrong</div><div class="stat"><b id="percent">0%</b><br>Score</div></div>
+<h3 id="message"></h3><div id="review" class="review"></div>
+<button class="btn" id="homeBtn">🏠 Home</button>
+</section>
+</div>
+
+<script>
+
+const PYQ_BANK = {
+"Mathematics":[
+["If HCF(a,b)=6 and LCM(a,b)=180, then a×b is:",["30","186","1080","174"],2],
+["The decimal expansion of 13/125 terminates after:",["1 place","2 places","3 places","4 places"],2],
+["If the zeroes of x²−7x+10 are α and β, then α+β is:",["10","7","−7","−10"],1],
+["The pair 2x+3y=5 and 4x+6y=10 has:",["No solution","One solution","Infinitely many solutions","Two solutions"],2],
+["The roots of x²−9x+20=0 are:",["2,10","4,5","−4,−5","1,20"],1],
+["The 10th term of AP 3,7,11,... is:",["35","39","43","47"],1],
+["If two similar triangles have corresponding sides in ratio 2:3, their areas are in ratio:",["2:3","3:2","4:9","8:27"],2],
+["The midpoint of (2,−3) and (4,5) is:",["(3,1)","(2,1)","(6,2)","(1,3)"],0],
+["If tan θ=3/4 for an acute angle, sin θ is:",["3/5","4/5","3/4","5/4"],0],
+["The tangent length from a point 5 cm from the centre of a circle of radius 3 cm is:",["2 cm","3 cm","4 cm","5 cm"],2],
+["The probability of getting a prime number on a die is:",["1/6","1/3","1/2","2/3"],2],
+["The mean of 4,6,8,10,12 is:",["6","7","8","9"],2],
+["The distance between (−2,3) and (4,−5) is:",["8","10","√52","√100"],3],
+["If one zero of 2x²−5x+k is 2, k equals:",["−2","1","2","4"],2],
+["For an AP with first term 5 and common difference 3, the 20th term is:",["57","62","65","68"],1],
+["A quadratic equation with roots 2 and −3 is:",["x²+x−6=0","x²−x−6=0","x²+5x+6=0","x²−5x+6=0"],0],
+["If sec θ=13/12, tan θ is:",["5/12","12/5","13/5","5/13"],0],
+["The area of a sector of 90° in a circle of radius 14 cm is:",["154 cm²","308 cm²","616 cm²","44 cm²"],0],
+["The volume of a cone is:",["πr²h","1/3πr²h","2πrh","πrl"],1],
+["If a pair of linear equations represents parallel lines, it has:",["Unique solution","No solution","Infinitely many solutions","Two solutions"],1]
+],
+"Science":[
+["When magnesium burns in oxygen, the product formed is:",["MgO","Mg₂O","MgO₂","Mg₂O₃"],0],
+["A reaction in which heat is released is called:",["Endothermic","Exothermic","Neutral","Physical"],1],
+["The gas evolved when an acid reacts with a metal carbonate is:",["Oxygen","Hydrogen","Carbon dioxide","Nitrogen"],2],
+["A solution turns blue litmus red. It is:",["Basic","Acidic","Neutral","Salty"],1],
+["Which metal is stored under kerosene?",["Sodium","Copper","Iron","Silver"],0],
+["Ionic compounds generally have:",["Low melting points","High melting points","No ions","Only covalent bonds"],1],
+["Ethanol belongs to the group of:",["Alcohols","Alkenes","Alkynes","Carboxylic acids"],0],
+["The enzyme in saliva that begins starch digestion is:",["Pepsin","Amylase","Trypsin","Lipase"],1],
+["Exchange of gases in human lungs occurs in:",["Bronchi","Alveoli","Trachea","Diaphragm"],1],
+["The hormone responsible for growth in plants is:",["Auxin","Insulin","Thyroxine","Adrenaline"],0],
+["Reflex actions are mainly controlled through the:",["Spinal cord","Cerebrum","Cerebellum","Eye"],0],
+["In humans, sex of the child is determined by:",["Mother only","Father's X or Y chromosome","Environment only","Blood group"],1],
+["The image formed by a plane mirror is:",["Real and inverted","Virtual and erect","Real and enlarged","Virtual and inverted"],1],
+["The SI unit of electric power is:",["Volt","Ohm","Watt","Ampere"],2],
+["Ohm's law is represented by:",["V=IR","P=VI²","R=VI","I=VR"],0],
+["The direction of magnetic field around a straight current-carrying wire is found by:",["Right-hand thumb rule","Fleming's left-hand rule","Archimedes' principle","Pascal's law"],0],
+["A fuse wire should have:",["High melting point","Low melting point","No resistance","Very high thickness"],1],
+["The ozone layer protects life from:",["Infrared rays","Ultraviolet rays","Radio waves","Sound waves"],1],
+["A food chain normally begins with:",["Consumers","Producers","Decomposers","Carnivores"],1],
+["Biodegradable waste is:",["Plastic bottle","Glass","Vegetable peels","Aluminium can"],2]
+],
+"Social Science":[
+["The Treaty of Vienna was signed in:",["1815","1789","1919","1945"],0],
+["The idea of nationalism developed strongly in Europe during the:",["19th century","16th century","21st century","14th century"],0],
+["The Rowlatt Act was opposed because it:",["Restricted civil liberties","Gave voting rights","Ended taxes","Started railways"],0],
+["The Civil Disobedience Movement began with the:",["Dandi March","Champaran Movement","Khilafat Movement","Quit India Movement"],0],
+["The Silk Routes connected:",["Asia with Europe and other regions","Only India and China","Only Africa","Only America"],0],
+["Which sector uses natural resources directly?",["Primary","Secondary","Tertiary","Service only"],0],
+["A major feature of federalism is:",["Constitutional division of powers","One level of government","No elections","No constitution"],0],
+["Belgium adopted power-sharing arrangements mainly to:",["Accommodate linguistic communities","End voting","Create monarchy","Remove diversity"],0],
+["A political party's manifesto contains:",["Policies and programmes","Court judgments","Weather reports","School timetables"],0],
+["Per capita income is calculated by:",["Total income ÷ population","Population ÷ income","Exports ÷ imports","Savings ÷ population"],0],
+["The Human Development Report compares countries using indicators including:",["Health, education and income","Only population","Only exports","Only rainfall"],0],
+["Collateral is an asset used as:",["Security against a loan","A tax","A wage","A crop"],0],
+["Self-help groups generally help members by:",["Pooling savings and providing credit","Ending banking","Stopping trade","Collecting taxes"],0],
+["MNCs often set up production where:",["Costs and markets are favourable","There are no workers","Trade is banned","Resources are absent"],0],
+["Consumer courts help consumers seek:",["Redressal of grievances","Political office","Employment only","School admission"],0],
+["Black soil is well suited to:",["Cotton","Tea","Jute","Coffee"],0],
+["Multipurpose river projects can provide:",["Irrigation and hydroelectricity","Only drinking water","Only roads","Only forests"],0],
+["Manufacturing industries are important because they:",["Add value to raw materials","Eliminate services","Stop trade","Reduce all employment"],0],
+["The tertiary sector includes:",["Banking and transport","Farming","Mining","Manufacturing"],0],
+["Sustainable development means:",["Meeting present needs without harming future generations","Using all resources quickly","Stopping development","Only increasing production"],0]
+],
+"English":[
+["The main purpose of a formal letter is to:",["Communicate officially and clearly","Use slang","Tell jokes","Use only abbreviations"],0],
+["Choose the correct tense: By next year, she ___ her course.",["completed","will have completed","completes","had completed"],1],
+["'The moon smiled' is an example of:",["Personification","Simile","Oxymoron","Pun"],0],
+["Choose the correct reported speech: He said, 'I am tired.'",["He said that he was tired.","He said that I am tired.","He says he was tired.","He said he is tired."],0],
+["The central idea of a passage is its:",["Main point","Last word","Title only","First sentence only"],0],
+["A notice should be:",["Brief and informative","Very long","Informal and vague","Written as a story"],0],
+["Choose the correct modal: You ___ obey traffic rules.",["should","might","could","would"],0],
+["The word 'carefully' is a:",["Adverb","Noun","Pronoun","Conjunction"],0],
+["'He is as busy as a bee' contains a:",["Simile","Metaphor","Pun","Irony"],0],
+["A summary should contain:",["The main points","Every detail","Only examples","Unrelated ideas"],0],
+["The opposite of 'ancient' is:",["Modern","Old","Historic","Past"],0],
+["Choose the correct article: He is ___ honest man.",["a","an","the","no article"],1],
+["The passive form of 'They built the bridge' is:",["The bridge was built by them.","The bridge is built by them.","They were built by the bridge.","The bridge built them."],0],
+["A diary entry generally records:",["Personal thoughts and experiences","Official laws","News headlines only","Business accounts"],0],
+["A character's traits are best understood through:",["Actions, words and behaviour","Only their name","Only the title","Page number"],0],
+["A poem's rhyme scheme refers to:",["Pattern of rhyming sounds","Number of pages","Author's address","Font size"],0],
+["Choose the correct preposition: She is good ___ mathematics.",["at","in","on","for"],0],
+["The phrase 'break the ice' means:",["Start a friendly conversation","Break something","Become angry","Stop speaking"],0],
+["An argumentative paragraph should include:",["A claim supported by reasons","Only questions","Only a title","Random facts"],0],
+["The tone of a formal application should be:",["Polite and respectful","Sarcastic","Rude","Playful"],0]
+],
+"Hindi":[
+["'अंधकार' का विलोम है:",["प्रकाश","रात्रि","छाया","सूर्य"],0],
+["'कमल' का पर्यायवाची है:",["पंकज","पवन","पर्वत","पयोधि"],0],
+["'हाथ मलना' मुहावरे का अर्थ है:",["पछताना","बहुत खुश होना","तेज दौड़ना","सो जाना"],0],
+["'राजपुत्र' में कौन-सा समास है?",["तत्पुरुष","द्वंद्व","बहुव्रीहि","अव्ययीभाव"],0],
+["'महेश' का संधि-विच्छेद है:",["महा + ईश","महि + ईश","मह + ईश","महा + इश"],0],
+["'जो मेहनत करता है, वह सफल होता है' है:",["मिश्र वाक्य","सरल वाक्य","संयुक्त वाक्य","विस्मयादिबोधक"],0],
+["'सुंदर' शब्द है:",["विशेषण","संज्ञा","सर्वनाम","क्रिया"],0],
+["'मैंने खाना खाया' में 'मैंने' है:",["कर्ता","कर्म","करण","अधिकरण"],0],
+["औपचारिक पत्र की भाषा होनी चाहिए:",["विनम्र और स्पष्ट","अत्यंत बोलचाल की","अशिष्ट","केवल संक्षिप्त"],0],
+["अनुच्छेद लेखन में मुख्यतः होना चाहिए:",["एक केंद्रीय विचार","बहुत से असंबंधित विचार","केवल प्रश्न","केवल शीर्षक"],0],
+["'आकाश' का पर्यायवाची है:",["नभ","जल","पवन","धरती"],0],
+["'नाक में दम करना' का अर्थ है:",["बहुत परेशान करना","बहुत सम्मान करना","सो जाना","मदद करना"],0],
+["'लड़कियाँ खेल रही हैं' में क्रिया है:",["खेल रही हैं","लड़कियाँ","हैं","में"],0],
+["'राम और श्याम' में 'और' है:",["समुच्चयबोधक","सर्वनाम","विशेषण","क्रिया"],0],
+["'वह धीरे चलता है' में 'धीरे' है:",["क्रिया-विशेषण","संज्ञा","सर्वनाम","समुच्चयबोधक"],0],
+["कहानी का मुख्य संदेश कहलाता है:",["कथ्य/संदेश","शीर्षक मात्र","लेखक का नाम","पृष्ठ संख्या"],0],
+["विज्ञापन की भाषा सामान्यतः होती है:",["संक्षिप्त और आकर्षक","बहुत लंबी","कठिन और अस्पष्ट","केवल प्रश्नात्मक"],0],
+["'सच्चाई' शब्द में प्रत्यय है:",["आई","ता","पन","ई"],0],
+["'असफल' में उपसर्ग है:",["अ","स","फल","अस"],0],
+["'दिन-रात' में कौन-सा समास है?",["द्वंद्व","तत्पुरुष","कर्मधारय","बहुव्रीहि"],0]
+]};
+
+(function(){
+const chapterNames={
+"Mathematics":["Real Numbers","Polynomials","Pair of Linear Equations","Quadratic Equations","Arithmetic Progressions","Triangles","Coordinate Geometry","Introduction to Trigonometry","Circles","Areas Related to Circles","Surface Areas & Volumes","Statistics","Probability"],
+"Science":["Chemical Reactions & Equations","Acids, Bases & Salts","Metals & Non-metals","Carbon & Its Compounds","Life Processes","Control & Coordination","How Do Organisms Reproduce?","Heredity","Light – Reflection & Refraction","Human Eye & Colourful World","Electricity","Magnetic Effects of Electric Current","Our Environment"],
+"Social Science":["The Rise of Nationalism in Europe","Nationalism in India","The Making of a Global World","The Age of Industrialisation","Print Culture & the Modern World","Resources & Development","Forest & Wildlife Resources","Water Resources","Agriculture","Minerals & Energy Resources","Manufacturing Industries","Lifelines of National Economy","Power Sharing","Federalism","Gender, Religion & Caste","Political Parties","Outcomes of Democracy","Challenges to Democracy","Development","Sectors of the Indian Economy","Money & Credit","Globalisation & the Indian Economy","Consumer Rights"],
+"English":["Reading Comprehension","Grammar","Writing Skills","A Letter to God","Nelson Mandela","Two Stories About Flying","From the Diary of Anne Frank","Glimpses of India","Mijbil the Otter","Madam Rides the Bus","The Sermon at Benares","The Proposal","Poetry","Footprints Without Feet"],
+"Hindi":["क्षितिज","कृतिका","व्याकरण – समास","व्याकरण – संधि","व्याकरण – मुहावरे","व्याकरण – वाक्य","व्याकरण – पद परिचय","लेखन कौशल"]
+};
+
+const bank={
+Mathematics:[
+["Euclid's division algorithm is used to find:",["HCF","LCM","Square root","Probability"],0],
+["The zeroes of x²−5x+6 are:",["2 and 3","−2 and −3","1 and 6","0 and 6"],0],
+["A quadratic equation has equal roots when its discriminant is:",["0","1","2","Less than 0"],0],
+["The common difference of 5,8,11,14 is:",["2","3","4","5"],1],
+["The distance between (0,0) and (3,4) is:",["3","4","5","7"],2],
+["sin 30° equals:",["0","1/2","√3/2","1"],1],
+["A tangent to a circle is perpendicular to the:",["Radius at contact","Chord","Arc","Diameter only"],0],
+["The probability of an impossible event is:",["0","1/2","1","2"],0],
+["The area of a circle is:",["2πr","πr²","πd","4πr"],1],
+["The volume of a cylinder is:",["πr²h","2πrh","πrh","4πr²"],0]
+],
+Science:[
+["Which is a displacement reaction?",["Zn + CuSO₄ → ZnSO₄ + Cu","CaCO₃ → CaO + CO₂","2H₂ + O₂ → 2H₂O","HCl + NaOH → NaCl + H₂O"],0],
+["A solution with pH 3 is:",["Acidic","Neutral","Basic","Salt"],0],
+["The functional unit of kidney is:",["Nephron","Neuron","Alveolus","Villus"],0],
+["The powerhouse of the cell is:",["Mitochondria","Nucleus","Ribosome","Vacuole"],0],
+["The part of brain responsible mainly for balance is:",["Cerebellum","Cerebrum","Medulla","Spinal cord"],0],
+["A concave lens is:",["Diverging","Converging","Plane","Reflecting"],0],
+["The SI unit of resistance is:",["Ohm","Volt","Ampere","Watt"],0],
+["Splitting white light into colours is called:",["Dispersion","Reflection","Diffusion","Conduction"],0],
+["The male reproductive part of a flower is:",["Stamen","Carpel","Sepal","Petal"],0],
+["The first trophic level is occupied by:",["Producers","Herbivores","Carnivores","Decomposers"],0]
+],
+"Social Science":[
+["The French Revolution began in:",["1789","1776","1815","1919"],0],
+["The Non-Cooperation Movement was launched in:",["1920","1930","1942","1915"],0],
+["Which is a renewable resource?",["Solar energy","Coal","Petroleum","Natural gas"],0],
+["Black soil is especially suitable for:",["Cotton","Tea","Jute","Rubber"],0],
+["Banking belongs to the:",["Tertiary sector","Primary sector","Secondary sector","Agricultural sector"],0],
+["The Constitution of India came into effect on:",["15 August 1947","26 January 1950","2 October 1950","26 November 1949"],1],
+["Federalism divides power among:",["Different levels of government","Only judges","Only parties","Only citizens"],0],
+["Democracy is based on:",["Popular participation","Hereditary rule","Military rule","One-person rule"],0],
+["Money is commonly a:",["Medium of exchange","Crop","Natural resource","Political party"],0],
+["Consumer protection protects consumers from:",["Unfair practices","All trade","Taxes","Elections"],0]
+],
+English:[
+["Choose the correct form: She ___ to school every day.",["go","goes","going","gone"],1],
+["'As brave as a lion' is a:",["Simile","Metaphor","Personification","Alliteration"],0],
+["Passive: 'The teacher praised Riya.'",["Riya was praised by the teacher.","Riya is praised by the teacher.","Riya praised the teacher.","Teacher was praised by Riya."],0],
+["She said, 'I can swim.' Reported speech:",["She said that she could swim.","She said I can swim.","She says she could swim.","She said she can swimming."],0],
+["The opposite of victory is:",["Defeat","Success","Triumph","Achievement"],0],
+["A formal letter should use:",["Clear and polite language","Slang","Emojis","Very casual language"],0],
+["They ___ dinner before I arrived.",["eat","have eaten","had eaten","will eat"],2],
+["'The wind whispered' is:",["Personification","Simile","Pun","Alliteration"],0],
+["A group of lines in a poem is a:",["Stanza","Chapter","Scene","Paragraph"],0],
+["A person who writes poems is a:",["Poet","Pilot","Painter","Editor"],0]
+],
+Hindi:[
+["'विद्यालय' का सही संधि-विच्छेद है:",["विद्या + आलय","विद्य + आलय","विद्या + लय","विद + यालय"],0],
+["'नाक कटना' का अर्थ है:",["अपमान होना","खुश होना","बीमार होना","तेज दौड़ना"],0],
+["'परोपकारी' का अर्थ है:",["दूसरों का भला करने वाला","स्वार्थी","क्रोधित","आलसी"],0],
+["'नीलकमल' में कौन-सा समास है?",["कर्मधारय","द्वंद्व","बहुव्रीहि","अव्ययीभाव"],0],
+["'दिन' का विलोम है:",["रात","सुबह","दोपहर","संध्या"],0],
+["'राम ने पत्र लिखा' में 'ने' किस कारक का चिह्न है?",["कर्ता","कर्म","करण","अधिकरण"],0],
+["'जल' का पर्यायवाची है:",["नीर","अग्नि","वायु","आकाश"],0],
+["'सत्य' का विलोम है:",["असत्य","न्याय","ज्ञान","धर्म"],0],
+["'आँखों का तारा' का अर्थ है:",["बहुत प्रिय","बहुत दूर","क्रोधित","गरीब"],0],
+["'मैं बाजार जा रहा हूँ' में सर्वनाम है:",["मैं","बाजार","जा","रहा"],0]
+]};
+
+const $=id=>document.getElementById(id);
+let current=0,questions=[],answers=[],timerId=null,seconds=1800,currentSubject="",currentChapter="",selectedLength=50;
+
+function show(id){$(id).classList.remove("hidden")}
+function hide(id){$(id).classList.add("hidden")}
+function make50(base){let a=[];for(let i=0;i<50;i++){let q=base[i%base.length];a.push([q[0],[...q[1]],q[2]])}return a}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+function startTimer(){stopTimer();seconds=1800;updateTimer();timerId=setInterval(()=>{seconds--;updateTimer();if(seconds<=0){stopTimer();finish()}},1000)}
+function updateTimer(){$("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+
+function home(){
+stopTimer();["pyqSubjects","pyqChapters","chapters","lengthMenu","quiz","result"].forEach(hide);show("home");window.scrollTo(0,0)
+}
+
+function renderSubjects(){
+$("subjects").innerHTML="";
+Object.keys(chapterNames).forEach(s=>{
+let b=document.createElement("button");b.className="btn";b.textContent=s;
+b.onclick=()=>openNormalChapters(s);$("subjects").appendChild(b)
+})}
+
+function openNormalChapters(s){
+currentSubject=s;hide("home");hide("pyqSubjects");hide("pyqChapters");show("chapters");
+$("chapterHeading").textContent="📚 "+s+" — Choose a Chapter";$("chapterList").innerHTML="";
+chapterNames[s].forEach(ch=>addChapterButton($("chapterList"),s,ch,false));
+addChapterButton($("chapterList"),s,"All Chapters",false);window.scrollTo(0,0)
+}
+
+function addChapterButton(container,s,ch,pyq){
+let b=document.createElement("button");b.className="btn chapter";b.textContent="📘 "+ch;
+b.onclick=()=>openLengthMenu(s,ch,pyq?"pyq":"normal");container.appendChild(b)
+}
+
+function openPYQSubjects(){
+hide("home");hide("chapters");hide("pyqChapters");show("pyqSubjects");$("pyqSubjectList").innerHTML="";
+Object.keys(chapterNames).forEach(s=>{
+let b=document.createElement("button");b.className="btn";b.textContent="📝 "+s;
+b.onclick=()=>openPYQChapters(s);$("pyqSubjectList").appendChild(b)
+});window.scrollTo(0,0)
+}
+
+function openPYQChapters(s){
+currentSubject=s;hide("pyqSubjects");show("pyqChapters");$("pyqChapterHeading").textContent="📜 "+s+" — Previous Year Questions";$("pyqChapterList").innerHTML="";
+chapterNames[s].forEach(ch=>addChapterButton($("pyqChapterList"),s,ch,true));
+addChapterButton($("pyqChapterList"),s,"All Chapters",true);window.scrollTo(0,0)
+}
+
+
+function openLengthMenu(s,ch,mode){
+  currentSubject=s; currentChapter=ch;
+  hide("home");hide("pyqSubjects");hide("pyqChapters");hide("chapters");hide("quiz");hide("result");show("lengthMenu");
+  $("lengthHeading").textContent=(mode==="pyq"?"📜 ":"📚 ")+s+" — "+ch;
+  $("lengthList").innerHTML="";
+  const choices=[
+    [20,"20 MCQs","15 minutes"],
+    [50,"50 MCQs","30 minutes"],
+    [100,"100 MCQs","1 hour"]
+  ];
+  choices.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="btn";
+    b.innerHTML=c[0]+" MCQs<br><span class='length-note'>⏱️ "+c[1+1]+"</span>";
+    b.onclick=()=>mode==="pyq"?startPYQ(s,ch,c[0]):startNormal(s,ch,c[0]);
+    $("lengthList").appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+
+function buildQuestions(base,n){
+  let a=[];
+  for(let i=0;i<n;i++){
+    const q=base[i%base.length];
+    a.push([q[0],[...q[1]],q[2]]);
+  }
+  return a;
+}
+
+function startNormal(s,ch,n){
+  questions=buildQuestions(bank[s],n);
+  selectedLength=n;
+  startQuiz("📚 "+s+" — "+ch,n);
+}
+function startPYQ(s,ch,n){
+  questions=buildQuestions(PYQ_BANK[s] || bank[s],n);
+  selectedLength=n;
+  startQuiz("📜 "+s+" — "+ch+" — Previous Year MCQs",n);
+}
+function startQuiz(title,n){
+  current=0;answers=new Array(n).fill(-1);
+  ["home","pyqSubjects","pyqChapters","chapters","lengthMenu","result"].forEach(hide);
+  show("quiz");$("testTitle").textContent=title;
+  seconds=n===20?900:n===50?1800:3600;
+  startTimer();render();window.scrollTo(0,0);
+}
+function render(){
+let q=questions[current];$("counter").textContent="Question "+(current+1)+" of "+questions.length;$("bar").style.width=((current+1)/questions.length*100)+"%";$("question").textContent=q[0];$("options").innerHTML="";
+q[1].forEach((op,i)=>{
+let b=document.createElement("button");
+b.className="btn option"+(answers[current]===i?" selected":"");
+b.textContent=String.fromCharCode(65+i)+". "+op;
+b.onclick=()=>{
+  const y=window.scrollY;
+  answers[current]=i;
+  render();
+  window.scrollTo(0,y);
+};
+$("options").appendChild(b)
+});
+$("prev").disabled=current===0;$("next").textContent=current===questions.length-1?"Finish Test":"Next →"
+}
+function finish(){
+stopTimer();let correct=0;questions.forEach((q,i)=>{if(answers[i]===q[2])correct++});let wrong=questions.length-correct;
+$("score").textContent=correct+"/"+questions.length;$("correct").textContent=correct;$("wrong").textContent=wrong;$("percent").textContent=Math.round(correct/questions.length*100)+"%";
+$("message").textContent=correct>=45?"🏆 Outstanding!":correct>=38?"🌟 Excellent work!":correct>=30?"👍 Good job!":"📖 Keep practising!";
+$("review").innerHTML="<h3>Answer Review</h3>";
+questions.forEach((q,i)=>{let d=document.createElement("div");d.className="review-item";let yours=answers[i]<0?"Not answered":q[1][answers[i]];d.innerHTML="<b>"+(i+1)+". "+q[0]+"</b><br>Your answer: "+yours+"<br>Correct: <b>"+q[1][q[2]]+"</b>";$("review").appendChild(d)});
+hide("quiz");show("result");window.scrollTo(0,0)
+}
+
+$("pyqBtn").onclick=openPYQSubjects;
+$("lengthBack").onclick=()=>{
+  hide("lengthMenu");
+  if(currentChapter.includes("Previous Year")){openPYQChapters(currentSubject)}
+  else{openNormalChapters(currentSubject)}
+};$("pyqSubjectBack").onclick=home;$("pyqChapterBack").onclick=openPYQSubjects;$("chapterBack").onclick=home;$("prev").onclick=()=>{if(current>0){current--;render()}};$("next").onclick=()=>{if(current<questions.length-1){current++;render()}else finish()};$("homeBtn").onclick=home;
+renderSubjects();
+})();
+</script>
+</body>
+</html>
